@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "eStampMo",
+    "slug": "EStampMo-SSG",
+    "version": "1.0.0",
+    "icon": "./assets/images/icon.png",
+    "scheme": "estampmossg",
+    "android": {
+      "package": "com.rustomg.EStampMoSSG",
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": false
+    },
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9f8ba52e-b94f-4bd4-b664-282d077245fc"
+      }
+    },
+    "plugins": [
+      "expo-image",
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/success_sound.mp3"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0D10"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-font",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-sqlite",
+      "expo-audio",
+      "expo-background-task",
+      "expo-asset"
+    ],
+    "owner": "rustomgs-team",
+    "ios": {
+      "bundleIdentifier": "com.rustomg.EStampMoSSG"
+    }
+  }
+}

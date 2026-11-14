@@ -1,0 +1,18 @@
+export const theme = {
+  primary: "#7C3AED",
+  primaryDark: "#6D28D9",
+  primaryLight: "#F3E8FF",
+  accent: "#A855F7",
+  accentLight: "#FAF5FF",
+  bg: "#FAF9FC",
+  surface: "#FFFFFF",
+  card: "#FFFFFF",
+  text: "#181124",
+  textSub: "#625A72",
+  textMuted: "#8A8298",
+  border: "#E9E3F0",
+  borderAccent: "#D8B4FE",
+  success: "#16A34A",
+  warning: "#F59E0B",
+  error: "#DC2626",
+};
