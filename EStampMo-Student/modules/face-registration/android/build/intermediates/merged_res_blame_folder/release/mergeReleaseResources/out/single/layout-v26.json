@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/layout-v26/mtrl_calendar_month.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/layout-v26/mtrl_calendar_month.xml"
+    },
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/layout-v26/abc_screen_toolbar.xml",
+        "source": "expo.modules.faceregistration.face-registration-appcompat-1.7.1-23:/layout-v26/abc_screen_toolbar.xml"
+    }
+]

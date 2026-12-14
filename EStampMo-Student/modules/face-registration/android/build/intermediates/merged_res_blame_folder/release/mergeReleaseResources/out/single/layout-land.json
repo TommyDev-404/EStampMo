@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/layout-land/mtrl_picker_header_dialog.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/layout-land/mtrl_picker_header_dialog.xml"
+    },
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/layout-land/material_clock_period_toggle_land.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/layout-land/material_clock_period_toggle_land.xml"
+    },
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/layout-land/material_timepicker.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/layout-land/material_timepicker.xml"
+    }
+]

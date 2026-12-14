@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "eStampMo-Student",
+    "slug": "EStampMo-Student",
+    "version": "1.0.0",
+    "icon": "./assets/images/icon.png",
+    "scheme": "estampmostudent",
+    "android": {
+      "package": "com.mangtommy.EStampMoStudent",
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0e6cf358-4cfc-4f89-b4f6-f042a9959f4c"
+      }
+    },
+    "plugins": [
+      "expo-image",
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/success_sound.mp3"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0D10"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-font",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-sqlite",
+      "expo-audio",
+      "expo-background-task",
+      "expo-asset"
+    ],
+    "owner": "mang-tommy"
+  }
+}

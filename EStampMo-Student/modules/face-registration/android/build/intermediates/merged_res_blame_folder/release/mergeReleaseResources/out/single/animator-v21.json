@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/animator-v21/design_appbar_state_list_animator.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/animator-v21/design_appbar_state_list_animator.xml"
+    },
+    {
+        "merged": "expo.modules.faceregistration.face-registration-release-41:/animator-v21/m3_appbar_state_list_animator.xml",
+        "source": "expo.modules.faceregistration.face-registration-material-1.10.0-28:/animator-v21/m3_appbar_state_list_animator.xml"
+    }
+]
