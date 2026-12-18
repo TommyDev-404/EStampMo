@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import {
@@ -9,6 +10,7 @@ import {
   XCircle,
 } from "lucide-react-native";
 import type { Notification, NotificationType } from "../mockData";
+import { theme } from "@/utils/theme";
 
 interface NotificationCardProps {
   notification: Notification;
@@ -25,33 +27,33 @@ const notificationConfig: Record<
 > = {
   STAMP_REMINDER: {
     icon: Bell,
-    color: "#B7791F",
-    backgroundColor: "#FEF3C7",
+    color: theme.warning,
+    backgroundColor: "#302614",
   },
   EVENT_UPCOMING: {
     icon: CalendarDays,
-    color: "#57534E",
-    backgroundColor: "#F5F5F4",
+    color: theme.textSub,
+    backgroundColor: theme.elevated,
   },
   STAMP_RECORDED: {
     icon: Check,
-    color: "#15803D",
-    backgroundColor: "#DCFCE7",
+    color: theme.success,
+    backgroundColor: theme.accentLight,
   },
   MISSING_STAMP: {
     icon: CircleAlert,
-    color: "#DC2626",
-    backgroundColor: "#FEE2E2",
+    color: theme.error,
+    backgroundColor: "#301919",
   },
   EVENT_UPDATED: {
     icon: Info,
-    color: "#2563EB",
-    backgroundColor: "#DBEAFE",
+    color: "#60A5FA",
+    backgroundColor: "#17263A",
   },
   EVENT_CANCELLED: {
     icon: XCircle,
-    color: "#DC2626",
-    backgroundColor: "#FEE2E2",
+    color: theme.error,
+    backgroundColor: "#301919",
   },
 };
 
@@ -165,16 +167,16 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: theme.card,
     borderWidth: 1,
-    borderColor: "#E7E5E4",
+    borderColor: theme.border,
   },
   unreadCard: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#A8A29E",
+    backgroundColor: theme.surface,
+    borderColor: theme.borderAccent,
   },
   pressed: {
-    opacity: 0.8,
+    opacity: 0.75,
   },
   iconContainer: {
     width: 40,
@@ -203,29 +205,29 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#1C1917",
+    backgroundColor: theme.primary,
   },
   title: {
     flex: 1,
     fontSize: 12,
     fontWeight: "600",
-    color: "#57534E",
+    color: theme.textMuted,
   },
   unreadTitle: {
-    color: "#1C1917",
+    color: theme.text,
     fontWeight: "700",
   },
   time: {
     fontSize: 9,
     fontWeight: "500",
-    color: "#A8A29E",
+    color: theme.textMuted,
   },
   message: {
     marginTop: 6,
     fontSize: 11,
     lineHeight: 17,
     fontWeight: "400",
-    color: "#78716C",
+    color: theme.textSub,
   },
   markReadButton: {
     alignSelf: "flex-start",
@@ -235,6 +237,6 @@ const styles = StyleSheet.create({
   markReadText: {
     fontSize: 10,
     fontWeight: "700",
-    color: "#292524",
+    color: theme.accent,
   },
 });

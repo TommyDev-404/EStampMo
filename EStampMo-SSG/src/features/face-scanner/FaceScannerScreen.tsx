@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -11,9 +10,17 @@ import {
   View,
 } from "react-native";
 import { router } from "expo-router";
-import { CalendarDays, ChevronLeft, Flag, Layers } from "lucide-react-native";
+import {
+  CalendarDays,
+  ChevronLeft,
+  Flag,
+  Layers,
+} from "lucide-react-native";
 import BottomSheet from "@gorhom/bottom-sheet";
 import Toast from "react-native-toast-message";
+
+import { theme } from "@/utils/theme";
+import { getPhilippineDate, getPhilippineTime } from "@/lib/phDateTime";
 import { useScannerSounds } from "./hook/useScannerSounds";
 
 import {
@@ -24,7 +31,10 @@ import {
   saveStamp,
   type StampColumn,
 } from "@/local_db/repositories/stampingRepository";
-import { getPhilippineDate, getPhilippineTime } from "@/lib/phDateTime";
+import {
+  type FlagCeremony,
+  getActiveFlagCeremonies,
+} from "@/local_db/repositories/flagCeremonyRepository";
 
 import StampingModeSelector from "./components/StampingModeSelector";
 import StampingModeSheet from "./components/StampingModeSheet";
@@ -32,7 +42,6 @@ import ScannerCamera from "./components/ScannerCamera";
 import ScannerEventFooter from "./components/ScannerEventFooter";
 
 import {
-  COLUMN_LABELS,
   STAMPING_MODES,
   StampingSessionType,
   type ActiveEventStatus,
@@ -40,38 +49,6 @@ import {
   type StampType,
   type StudentRecognizedEvent,
 } from "./types/scannerTypes";
-import { FlagCeremony, getActiveFlagCeremonies, getAllFlagCeremonies } from "@/local_db/repositories/flagCeremonyRepository";
-
-const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-};
-
-const isWithinTimeRange = (
-  currentTime: string,
-  startTime: string,
-  endTime: string,
-) => {
-  const current = toMinutes(currentTime);
-  const start = toMinutes(startTime);
-  const end = toMinutes(endTime);
-
-  // Normal time range
-  if (start <= end) {
-    return current >= start && current < end;
-  }
-
-  // Supports time ranges that cross midnight
-  return current >= start || current < end;
-};
-
-const isWithinDateRange = (
-  currentDate: string,
-  startDate: string,
-  endDate: string,
-) => {
-  return currentDate >= startDate && currentDate <= endDate;
-};
 
 export default function FaceScannerScreen() {
   const { playAlreadyStamped, playSuccessStamped } = useScannerSounds();
@@ -81,18 +58,24 @@ export default function FaceScannerScreen() {
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [ready, setReady] = useState(false);
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
-  const [stampingType, setStampingType] = useState<StampingSessionType>("flag_ceremony");
-  const [selectedStampType, setSelectedStampType] = useState<StampType>("morning_in");
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(
+    null,
+  );
+  const [stampingType, setStampingType] =
+    useState<StampingSessionType>("flag_ceremony");
+  const [selectedStampType, setSelectedStampType] =
+    useState<StampType>("morning_in");
   const [activeEvent, setActiveEvent] = useState<Event | null>(null);
-  const [activeEventStatus, setActiveEventStatus] = useState<ActiveEventStatus>("loading");
-  const [activeFlagCeremony, setActiveFlagCeremony] = useState<FlagCeremony | null>(null);
+  const [activeEventStatus, setActiveEventStatus] =
+    useState<ActiveEventStatus>("loading");
+  const [activeFlagCeremony, setActiveFlagCeremony] =
+    useState<FlagCeremony | null>(null);
   const [scannerStatus, setScannerStatus] = useState<ScannerStatus>("ready");
   const [clock, setClock] = useState(() => ({
     date: getPhilippineDate(),
     time: getPhilippineTime(),
   }));
-  
+
   useEffect(() => {
     const updateClock = () => {
       setClock({
@@ -100,11 +83,11 @@ export default function FaceScannerScreen() {
         time: getPhilippineTime(),
       });
     };
-  
+
     updateClock();
-  
+
     const interval = setInterval(updateClock, 15_000);
-  
+
     return () => clearInterval(interval);
   }, []);
 
@@ -255,16 +238,16 @@ export default function FaceScannerScreen() {
     setStampingType(type);
     setScannerStatus("ready");
   };
-  
+
   const handleStudentRecognized = useCallback(
     async (event: StudentRecognizedEvent) => {
       if (scannerStatus !== "ready") return;
-  
+
       const { studentId } = event.nativeEvent;
       if (!studentId) return;
-  
+
       setScannerStatus("processing");
-  
+
       const stampDate = getPhilippineDate();
       const timestamp = new Date().toISOString();
 
@@ -274,17 +257,17 @@ export default function FaceScannerScreen() {
           : selectedStampType === "morning_out_afternoon_in"
             ? ["morning_out", "afternoon_in"]
             : [selectedStampType];
-  
+
       try {
         let eventAlreadyStamped = false;
         let flagAlreadyStamped = false;
         let savedSomething = false;
-  
+
         if (stampingType === "event" || stampingType === "both") {
           if (!activeEvent) {
             throw new Error("No active event is available.");
           }
-  
+
           for (const column of columns) {
             const result = await saveStamp({
               studentId,
@@ -294,7 +277,7 @@ export default function FaceScannerScreen() {
               column,
               timestamp,
             });
-  
+
             if (result.status === "ALREADY_STAMPED") {
               eventAlreadyStamped = true;
             } else {
@@ -302,15 +285,12 @@ export default function FaceScannerScreen() {
             }
           }
         }
-  
-        if (
-          stampingType === "flag_ceremony" ||
-          stampingType === "both"
-        ) {
+
+        if (stampingType === "flag_ceremony" || stampingType === "both") {
           if (!activeFlagCeremony) {
             throw new Error("No active flag ceremony is available.");
           }
-  
+
           const result = await saveStamp({
             studentId,
             stampingType: "FLAG_CEREMONY",
@@ -319,17 +299,17 @@ export default function FaceScannerScreen() {
             column: "morning_in",
             timestamp,
           });
-  
+
           if (result.status === "ALREADY_STAMPED") {
             flagAlreadyStamped = true;
           } else {
             savedSomething = true;
           }
         }
-  
+
         if (!savedSomething) {
           playAlreadyStamped();
-  
+
           Toast.show({
             type: "info",
             text1: "Already Stamped",
@@ -343,14 +323,14 @@ export default function FaceScannerScreen() {
           });
         } else {
           playSuccessStamped();
-  
+
           const message =
             stampingType === "both"
               ? eventAlreadyStamped || flagAlreadyStamped
                 ? "Some stamps were already recorded. The remaining stamp was saved."
                 : "Flag ceremony and event stamps saved successfully."
               : "Stamp recorded successfully.";
-  
+
           Toast.show({
             type: "success",
             text1: "Stamp Recorded",
@@ -360,12 +340,12 @@ export default function FaceScannerScreen() {
             topOffset: 60,
           });
         }
-  
+
         setScannerStatus("success");
         handleScannerReset();
       } catch (error) {
         console.error("Failed to save stamping record:", error);
-  
+
         Toast.show({
           type: "error",
           text1: "Stamp Failed",
@@ -374,7 +354,7 @@ export default function FaceScannerScreen() {
           visibilityTime: 2200,
           topOffset: 60,
         });
-  
+
         setScannerStatus("error");
         handleScannerReset();
       }
@@ -390,41 +370,11 @@ export default function FaceScannerScreen() {
       playSuccessStamped,
     ],
   );
-  
+
   const selectedMode =
     STAMPING_MODES.find((mode) => mode.value === selectedStampType) ??
     STAMPING_MODES[0];
 
-  // use this when youre not testing the scanner - dont remove!
-    /*
-    const isFlagCeremonyTimeActive =
-      activeFlagCeremony !== null &&
-      isWithinTimeRange(clock.time, "06:00:00", "08:00:00");
-    
-    const isEventTimeActive =
-      activeEvent !== null &&
-      isWithinDateRange(
-        clock.date,
-        activeEvent.start_date,
-        activeEvent.end_date,
-      ) &&
-      isWithinTimeRange(
-        clock.time,
-        activeEvent.start_time,
-        activeEvent.end_time,
-      );
-    
-    const canScan =
-      ready &&
-      hasCameraPermission === true &&
-      (stampingType === "both"
-        ? isEventTimeActive && isFlagCeremonyTimeActive
-        : stampingType === "event"
-          ? isEventTimeActive
-          : isFlagCeremonyTimeActive) &&
-      scannerStatus !== "error";
-    */
-    
   const canScan =
     ready &&
     hasCameraPermission === true &&
@@ -454,26 +404,25 @@ export default function FaceScannerScreen() {
         : !activeFlagCeremony
           ? "No scheduled flag ceremony"
           : "Scanner paused";
-  
-  const placeholderMessage =
-    !ready
-      ? "Loading locally available events."
-      : hasCameraPermission !== true
-        ? "Grant camera permission to start scanning."
-        : stampingType === "both"
-          ? "A single scan records Morning In attendance for both the flag ceremony and the active event."
-          : stampingType === "event"
-            ? activeEventStatus === "multiple"
-              ? "More than one event is currently active."
-              : activeEventStatus === "error"
-                ? "Unable to load active events from local storage."
-                : activeEventStatus === "none"
-                  ? "No active event is available for stamping."
-                  : "The camera will be available when the scanner is ready."
-            : !activeFlagCeremony
-              ? "No flag ceremony is scheduled for today."
-              : "The camera will be available when the scanner is ready.";
-  
+
+  const placeholderMessage = !ready
+    ? "Loading locally available events."
+    : hasCameraPermission !== true
+      ? "Grant camera permission to start scanning."
+      : stampingType === "both"
+        ? "A single scan records Morning In attendance for both the flag ceremony and the active event."
+        : stampingType === "event"
+          ? activeEventStatus === "multiple"
+            ? "More than one event is currently active."
+            : activeEventStatus === "error"
+              ? "Unable to load active events from local storage."
+              : activeEventStatus === "none"
+                ? "No active event is available for stamping."
+                : "The camera will be available when the scanner is ready."
+          : !activeFlagCeremony
+            ? "No flag ceremony is scheduled for today."
+            : "The camera will be available when the scanner is ready.";
+
   return (
     <View style={styles.safeArea}>
       <StatusBar style="light" />
@@ -489,7 +438,6 @@ export default function FaceScannerScreen() {
           },
         ]}
       >
-        {/* Header */}
         <View style={styles.topBar}>
           <Pressable
             onPress={() => {
@@ -504,7 +452,11 @@ export default function FaceScannerScreen() {
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
-            <ChevronLeft size={22} color="#FAFAFA" strokeWidth={2} />
+            <ChevronLeft
+              size={22}
+              color={theme.text}
+              strokeWidth={2}
+            />
           </Pressable>
 
           <View style={styles.titleContainer}>
@@ -515,7 +467,9 @@ export default function FaceScannerScreen() {
                 style={[
                   styles.statusDot,
                   {
-                    backgroundColor: canScan ? "#4ADE80" : "#71717A",
+                    backgroundColor: canScan
+                      ? theme.primary
+                      : theme.textMuted,
                   },
                 ]}
               />
@@ -527,9 +481,7 @@ export default function FaceScannerScreen() {
           </View>
         </View>
 
-        {/* Scanner Controls */}
         <View style={styles.controlsContainer}>
-          {/* Stamping Type */}
           <View style={styles.typeOptions}>
             <Pressable
               accessibilityRole="button"
@@ -545,9 +497,12 @@ export default function FaceScannerScreen() {
               <Flag
                 size={14}
                 color={
-                  stampingType === "flag_ceremony" ? "#C4B5FD" : "#71717A"
+                  stampingType === "flag_ceremony"
+                    ? theme.primary
+                    : theme.textMuted
                 }
               />
+
               <Text
                 style={[
                   styles.typeOptionText,
@@ -570,8 +525,13 @@ export default function FaceScannerScreen() {
             >
               <CalendarDays
                 size={14}
-                color={stampingType === "event" ? "#C4B5FD" : "#71717A"}
+                color={
+                  stampingType === "event"
+                    ? theme.primary
+                    : theme.textMuted
+                }
               />
+
               <Text
                 style={[
                   styles.typeOptionText,
@@ -593,8 +553,13 @@ export default function FaceScannerScreen() {
             >
               <Layers
                 size={14}
-                color={stampingType === "both" ? "#C4B5FD" : "#71717A"}
+                color={
+                  stampingType === "both"
+                    ? theme.primary
+                    : theme.textMuted
+                }
               />
+
               <Text
                 style={[
                   styles.typeOptionText,
@@ -606,7 +571,6 @@ export default function FaceScannerScreen() {
             </Pressable>
           </View>
 
-          {/* Event Stamping Mode */}
           {stampingType === "event" && (
             <StampingModeSelector
               label={selectedMode.label}
@@ -615,24 +579,25 @@ export default function FaceScannerScreen() {
           )}
         </View>
 
-        {/* Camera - Always mounted */}
         <ScannerCamera
-          enabled={canScan}
+          enabled={true}
           onStudentRecognized={handleStudentRecognized}
           placeholderTitle={placeholderTitle}
           placeholderMessage={placeholderMessage}
         />
 
-        {/* Footer */}
         <ScannerEventFooter
           event={stampingType === "event" ? activeEvent : null}
           status={stampingType === "event" ? activeEventStatus : "active"}
-          title={stampingType === "both" ? `Flag Ceremony + Event Morning In` : placeholderTitle}
+          title={
+            stampingType === "both"
+              ? "Flag Ceremony + Event Morning In"
+              : placeholderTitle
+          }
           message={placeholderMessage}
           type={stampingType}
         />
 
-        {/* Event Stamping Mode Sheet */}
         {stampingType === "event" && (
           <StampingModeSheet
             ref={sheetRef}
@@ -649,12 +614,15 @@ export default function FaceScannerScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#09090B",
+    backgroundColor: theme.bg,
   },
+
   screen: {
     flex: 1,
     gap: 16,
+    backgroundColor: theme.bg,
   },
+
   topBar: {
     minHeight: 42,
     flexDirection: "row",
@@ -663,6 +631,7 @@ const styles = StyleSheet.create({
     position: "relative",
     marginBottom: 2,
   },
+
   backButton: {
     position: "absolute",
     left: 0,
@@ -672,45 +641,53 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 14,
-    backgroundColor: "#18181B",
+    backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: "#27272A",
+    borderColor: theme.border,
   },
+
   backButtonPressed: {
-    backgroundColor: "#27272A",
+    backgroundColor: theme.elevated,
   },
+
   titleContainer: {
     alignItems: "center",
     justifyContent: "center",
     gap: 4,
   },
+
   screenTitle: {
-    color: "#FAFAFA",
+    color: theme.text,
     fontSize: 16,
     fontWeight: "700",
     letterSpacing: -0.3,
     textAlign: "center",
   },
+
   subtitleRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
   },
+
   statusDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
   },
+
   screenSubtitle: {
-    color: "#A1A1AA",
+    color: theme.textMuted,
     fontSize: 11,
     fontWeight: "500",
     textAlign: "center",
   },
+
   controlsContainer: {
     gap: 8,
   },
+
   typeOptions: {
     flexDirection: "row",
     alignItems: "center",
@@ -719,25 +696,32 @@ const styles = StyleSheet.create({
     width: "100%",
     gap: 6,
   },
+
   typeOption: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "transparent",
   },
+
   typeOptionActive: {
-    backgroundColor: "#27272A",
+    backgroundColor: theme.accentLight,
+    borderColor: theme.borderAccent,
   },
+
   typeOptionText: {
-    color: "#71717A",
+    color: theme.textMuted,
     fontSize: 12,
     fontWeight: "500",
   },
+
   typeOptionTextActive: {
-    color: "#FAFAFA",
+    color: theme.text,
     fontWeight: "600",
   },
 });

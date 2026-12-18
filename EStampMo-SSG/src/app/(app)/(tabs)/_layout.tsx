@@ -1,5 +1,5 @@
 import AppHeader from "@/components/shared/AppHeader";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import { Slot } from "expo-router";
 import { StyleSheet, View } from "react-native";
 

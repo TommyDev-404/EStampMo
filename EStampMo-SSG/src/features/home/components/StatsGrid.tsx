@@ -9,20 +9,7 @@ import {
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { EaseView } from "react-native-ease";
 
-const COLORS = {
-  text: "#1C1917",
-  secondary: "#78716C",
-  muted: "#A8A29E",
-  surface: "#FFFFFF",
-  border: "#E7E5E4",
-  stone: "#F5F5F4",
-  dark: "#292524",
-  darkSecondary: "#44403C",
-  white: "#FAFAF9",
-  lightText: "#D6D3D1",
-  warning: "#A16207",
-  warningBg: "#FEFCE8",
-};
+import { theme } from "@/utils/theme";
 
 type StatsGridProps = {
   totalScan: number;
@@ -77,7 +64,7 @@ function ProgressValue({
       <Text
         style={[
           styles.progressSeparator,
-          featured && styles.featuredValue,
+          featured && styles.featuredSeparator,
         ]}
       >
         /
@@ -127,15 +114,10 @@ function StatCard({
           </Text>
 
           {stat.clickable && (
-            <View
-              style={[
-                styles.action,
-                featured && styles.featuredAction,
-              ]}
-            >
+            <View style={styles.action}>
               <ChevronRight
                 size={15}
-                color={featured ? COLORS.lightText : COLORS.secondary}
+                color={theme.textMuted}
                 strokeWidth={2}
               />
             </View>
@@ -176,10 +158,10 @@ function StatCard({
               size={13}
               color={
                 featured
-                  ? COLORS.white
+                  ? theme.primaryLight
                   : stat.clickable
-                    ? COLORS.warning
-                    : COLORS.secondary
+                    ? theme.warning
+                    : theme.textMuted
               }
               strokeWidth={2}
             />
@@ -304,13 +286,13 @@ const styles = StyleSheet.create({
     maxHeight: 128,
     borderRadius: 15,
     overflow: "hidden",
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: theme.border,
   },
   featuredCard: {
-    backgroundColor: COLORS.dark,
-    borderColor: COLORS.dark,
+    backgroundColor: theme.accentLight,
+    borderColor: theme.borderAccent,
   },
   sessionCard: {
     height: 108,
@@ -336,26 +318,23 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    color: COLORS.secondary,
+    color: theme.textMuted,
     fontSize: 10,
     fontWeight: "700",
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },
   featuredTitle: {
-    color: COLORS.lightText,
+    color: theme.primaryLight,
   },
   action: {
     width: 23,
     height: 23,
     borderRadius: 7,
-    backgroundColor: COLORS.stone,
+    backgroundColor: theme.elevated,
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 6,
-  },
-  featuredAction: {
-    backgroundColor: COLORS.darkSecondary,
   },
   valueWrap: {
     flex: 1,
@@ -363,14 +342,14 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   value: {
-    color: COLORS.text,
+    color: theme.text,
     fontSize: 25,
     lineHeight: 30,
     fontWeight: "800",
     letterSpacing: -0.8,
   },
   featuredValue: {
-    color: COLORS.white,
+    color: theme.text,
   },
   sessionValue: {
     fontSize: 17,
@@ -382,7 +361,7 @@ const styles = StyleSheet.create({
     alignItems: "baseline",
   },
   progressCurrent: {
-    color: COLORS.text,
+    color: theme.text,
     fontSize: 28,
     lineHeight: 32,
     fontWeight: "800",
@@ -390,20 +369,23 @@ const styles = StyleSheet.create({
   },
   progressSeparator: {
     marginHorizontal: 4,
-    color: COLORS.muted,
+    color: theme.textMuted,
     fontSize: 17,
     lineHeight: 22,
     fontWeight: "500",
   },
+  featuredSeparator: {
+    color: theme.primaryLight,
+  },
   progressTotal: {
-    color: COLORS.secondary,
+    color: theme.textMuted,
     fontSize: 17,
     lineHeight: 22,
     fontWeight: "600",
     letterSpacing: -0.3,
   },
   featuredTotal: {
-    color: COLORS.lightText,
+    color: theme.primaryLight,
   },
   bottom: {
     flexDirection: "row",
@@ -415,23 +397,23 @@ const styles = StyleSheet.create({
     width: 23,
     height: 23,
     borderRadius: 7,
-    backgroundColor: COLORS.stone,
+    backgroundColor: theme.elevated,
     alignItems: "center",
     justifyContent: "center",
   },
   featuredIconContainer: {
-    backgroundColor: COLORS.darkSecondary,
+    backgroundColor: theme.primaryDark,
   },
   pendingIconContainer: {
-    backgroundColor: COLORS.warningBg,
+    backgroundColor: theme.elevated,
   },
   subtitle: {
     flex: 1,
-    color: COLORS.secondary,
+    color: theme.textMuted,
     fontSize: 10.5,
     fontWeight: "500",
   },
   featuredSubtitle: {
-    color: COLORS.lightText,
+    color: theme.primaryLight,
   },
 });

@@ -2,7 +2,8 @@ import React from "react";
 import { CalendarDays, Flag } from "lucide-react-native";
 import type { LucideIcon } from "lucide-react-native";
 import { StyleSheet, Text, View } from "react-native";
-import { theme } from "@/features/utils/theme";
+
+import { theme } from "@/utils/theme";
 
 interface SyncStatsProps {
   flag: number;
@@ -31,7 +32,6 @@ export default function SyncStats({ flag, events }: SyncStatsProps) {
 
   return (
     <View style={styles.container}>
-
       <View style={styles.stats}>
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -39,7 +39,11 @@ export default function SyncStats({ flag, events }: SyncStatsProps) {
           return (
             <View key={stat.label} style={styles.card}>
               <View style={styles.iconBox}>
-                <Icon size={16} color={theme.textMuted} strokeWidth={2} />
+                <Icon
+                  size={16}
+                  color={theme.primary}
+                  strokeWidth={2}
+                />
               </View>
 
               <View style={styles.info}>
@@ -58,15 +62,12 @@ const styles = StyleSheet.create({
   container: {
     gap: 9,
   },
-  title: {
-    fontSize: 13,
-    fontWeight: "800",
-    color: theme.text,
-  },
+
   stats: {
     flexDirection: "row",
     gap: 8,
   },
+
   card: {
     flex: 1,
     minHeight: 58,
@@ -78,6 +79,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.border,
   },
+
   iconBox: {
     width: 31,
     height: 31,
@@ -85,18 +87,21 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 9,
     borderRadius: 9,
-    backgroundColor: theme.bg,
+    backgroundColor: theme.accentLight,
   },
+
   info: {
     flex: 1,
     minWidth: 0,
   },
+
   value: {
     fontSize: 16,
     lineHeight: 19,
     fontWeight: "900",
     color: theme.text,
   },
+
   label: {
     marginTop: 2,
     fontSize: 8.5,

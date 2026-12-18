@@ -1,4 +1,4 @@
-import NotificationsTab from "@/features/notifications/NotificationsTab";
+import NotificationsTab from "@/features/notifications/NotificationsScreen";
 
 export default function NotificationsRoute() {
   return (

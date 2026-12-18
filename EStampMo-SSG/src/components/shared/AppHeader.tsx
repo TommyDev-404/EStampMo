@@ -1,3 +1,4 @@
+
 import React, { memo, useState } from "react";
 import { router } from "expo-router";
 import { Bell, UserRound } from "lucide-react-native";
@@ -10,16 +11,10 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import ProfileSidebar from "@/features/profile/ProfileTab";
+import ProfileSidebar from "@/features/profile/ProfileSidebarTab";
+import { theme } from "@/utils/theme";
 
-const COLORS = {
-  primary: "#292524",
-  white: "#FFFFFF",
-  muted: "#D6D3D1",
-  danger: "#DC2626",
-};
-
-const HEADER_HEIGHT = 64;
+const HEADER_HEIGHT = 60;
 
 function AppHeader() {
   const insets = useSafeAreaInsets();
@@ -31,7 +26,7 @@ function AppHeader() {
     <>
       <StatusBar
         barStyle="light-content"
-        backgroundColor={COLORS.primary}
+        backgroundColor={theme.bg}
         translucent={false}
       />
 
@@ -46,7 +41,6 @@ function AppHeader() {
         <View style={styles.headerContent}>
           <View style={styles.textContainer}>
             <Text style={styles.title}>eStampMo</Text>
-            <Text style={styles.subtitle}>SSG Officer App</Text>
           </View>
 
           <View style={styles.actions}>
@@ -56,21 +50,23 @@ function AppHeader() {
               accessibilityRole="button"
               accessibilityLabel={`Notifications, ${unreadCount} unread`}
               style={({ pressed }) => [
-                styles.actionButton,
+                styles.bellButton,
                 pressed && styles.pressed,
               ]}
             >
               <Bell
-                size={19}
-                color={COLORS.white}
-                strokeWidth={2}
+                size={21}
+                color={theme.text}
+                strokeWidth={1.8}
               />
 
               {unreadCount > 0 && (
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>
-                    {unreadCount > 99 ? "99+" : unreadCount}
-                  </Text>
+                <View style={styles.notificationBadge}>
+                  {unreadCount <= 9 && (
+                    <Text style={styles.badgeText}>
+                      {unreadCount}
+                    </Text>
+                  )}
                 </View>
               )}
             </Pressable>
@@ -81,14 +77,14 @@ function AppHeader() {
               accessibilityRole="button"
               accessibilityLabel="Open profile menu"
               style={({ pressed }) => [
-                styles.actionButton,
+                styles.profileButton,
                 pressed && styles.pressed,
               ]}
             >
               <UserRound
                 size={19}
-                color={COLORS.white}
-                strokeWidth={2}
+                color={theme.text}
+                strokeWidth={1.8}
               />
             </Pressable>
           </View>
@@ -106,30 +102,30 @@ function AppHeader() {
 const styles = StyleSheet.create({
   header: {
     width: "100%",
-    backgroundColor: COLORS.primary,
+    backgroundColor: theme.bg,
   },
   headerContent: {
     minHeight: HEADER_HEIGHT,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 18,
-    paddingVertical: 8,
+    paddingHorizontal: 22,
+    paddingVertical: 9,
   },
   textContainer: {
     flex: 1,
     minWidth: 0,
   },
   title: {
-    color: COLORS.white,
-    fontSize: 21,
+    color: theme.text,
+    fontSize: 20,
     lineHeight: 25,
-    fontWeight: "700",
-    letterSpacing: -0.5,
+    fontWeight: "800",
+    letterSpacing: -0.7,
   },
   subtitle: {
     marginTop: 2,
-    color: COLORS.muted,
+    color: theme.textMuted,
     fontSize: 11,
     lineHeight: 15,
     fontWeight: "500",
@@ -137,39 +133,46 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 12,
   },
-  actionButton: {
-    width: 38,
-    height: 38,
+  bellButton: {
+    width: 40,
+    height: 40,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
+    position: "relative",
   },
-  badge: {
+  notificationBadge: {
     position: "absolute",
-    top: -4,
-    right: -4,
+    top: 5,
+    right: 6,
     minWidth: 17,
     height: 17,
     paddingHorizontal: 4,
     borderRadius: 9,
-    backgroundColor: COLORS.danger,
-    borderWidth: 2,
-    borderColor: COLORS.primary,
+    backgroundColor: theme.error,
+    borderWidth: 1.5,
+    borderColor: theme.bg,
     alignItems: "center",
     justifyContent: "center",
   },
   badgeText: {
-    color: COLORS.white,
+    color: "#FFFFFF",
     fontSize: 9,
     fontWeight: "800",
   },
+  profileButton: {
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 13,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
   pressed: {
-    opacity: 0.65,
+    opacity: 0.6,
   },
 });
 

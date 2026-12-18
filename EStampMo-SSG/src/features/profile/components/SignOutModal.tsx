@@ -1,6 +1,11 @@
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { LogOut } from "lucide-react-native";
-import { theme } from "@/features/utils/theme";
+import {
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { theme } from "@/utils/theme";
 
 interface SignOutModalProps {
   visible: boolean;
@@ -19,25 +24,15 @@ export default function SignOutModal({
       transparent
       animationType="fade"
       onRequestClose={onCancel}
+      statusBarTranslucent
     >
       <View style={styles.overlay}>
         <View style={styles.modal}>
-          <View style={styles.iconContainer}>
-            <LogOut
-              size={24}
-              color={theme.primary}
-              strokeWidth={2.2}
-            />
-          </View>
-
-          <Text style={styles.title}>
-            Sign out of eStampMo?
-          </Text>
+          <Text style={styles.title}>Sign out?</Text>
 
           <Text style={styles.description}>
             Are you sure you want to sign out of your account?
-            You will need to sign in again to access your
-            student records and activities.
+            You'll need to log in again to access eStampMo.
           </Text>
 
           <View style={styles.actions}>
@@ -49,9 +44,7 @@ export default function SignOutModal({
                 pressed && styles.pressed,
               ]}
             >
-              <Text style={styles.cancelText}>
-                Cancel
-              </Text>
+              <Text style={styles.cancelText}>Cancel</Text>
             </Pressable>
 
             <Pressable
@@ -62,15 +55,7 @@ export default function SignOutModal({
                 pressed && styles.pressed,
               ]}
             >
-              <LogOut
-                size={15}
-                color="#FFFFFF"
-                strokeWidth={2.4}
-              />
-
-              <Text style={styles.signOutText}>
-                Sign Out
-              </Text>
+              <Text style={styles.signOutText}>Sign Out</Text>
             </Pressable>
           </View>
         </View>
@@ -85,73 +70,58 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 24,
-    backgroundColor: "rgba(0, 0, 0, 0.45)",
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
   },
   modal: {
     width: "100%",
-    maxWidth: 380,
+    maxWidth: 360,
     padding: 22,
-    borderRadius: 22,
+    borderRadius: 18,
     backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-  },
-  iconContainer: {
-    width: 52,
-    height: 52,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 15,
-    borderRadius: 16,
-    backgroundColor: theme.primaryLight,
   },
   title: {
-    fontSize: 17,
-    fontWeight: "800",
+    fontSize: 18,
+    fontWeight: "700",
     color: theme.text,
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
   },
   description: {
-    marginTop: 7,
-    fontSize: 11.5,
-    lineHeight: 18,
-    fontWeight: "500",
+    marginTop: 8,
+    fontSize: 13,
+    lineHeight: 20,
     color: theme.textSub,
   },
   actions: {
     flexDirection: "row",
-    gap: 9,
-    marginTop: 22,
+    gap: 10,
+    marginTop: 24,
   },
   button: {
     flex: 1,
     height: 44,
-    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12,
+    borderRadius: 11,
   },
   cancelButton: {
-    backgroundColor: theme.bg,
+    backgroundColor: theme.card,
     borderWidth: 1,
     borderColor: theme.border,
   },
   signOutButton: {
-    gap: 6,
     backgroundColor: theme.primary,
   },
   cancelText: {
-    fontSize: 11.5,
-    fontWeight: "700",
+    fontSize: 13,
+    fontWeight: "600",
     color: theme.textSub,
   },
   signOutText: {
-    fontSize: 11.5,
+    fontSize: 13,
     fontWeight: "700",
     color: "#FFFFFF",
   },
   pressed: {
-    opacity: 0.7,
-    transform: [{ scale: 0.98 }],
+    opacity: 0.75,
   },
 });

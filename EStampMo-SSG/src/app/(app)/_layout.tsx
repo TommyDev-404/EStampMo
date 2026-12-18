@@ -5,7 +5,6 @@ export default function AppLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: "fade",
         animationDuration: 550,
         gestureEnabled: true,
       }}

@@ -1,21 +1,13 @@
-
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { RefreshCw } from "lucide-react-native";
+
+import { theme } from "@/utils/theme";
 
 interface PendingRecordsHeaderProps {
   count: number;
   onSync: () => void;
   syncing?: boolean;
 }
-
-const COLORS = {
-  text: "#1C1917",
-  secondary: "#78716C",
-  stone: "#F5F5F4",
-  dark: "#292524",
-  border: "#E7E5E4",
-  white: "#FFFFFF",
-};
 
 export default function PendingRecordsHeader({
   count,
@@ -37,7 +29,14 @@ export default function PendingRecordsHeader({
               !hasPendingRecords && styles.badgeEmpty,
             ]}
           >
-            <Text style={styles.badgeText}>{count}</Text>
+            <Text
+              style={[
+                styles.badgeText,
+                !hasPendingRecords && styles.badgeTextEmpty,
+              ]}
+            >
+              {count}
+            </Text>
           </View>
         </View>
 
@@ -67,7 +66,7 @@ export default function PendingRecordsHeader({
       >
         <RefreshCw
           size={14}
-          color={COLORS.white}
+          color={theme.text}
           strokeWidth={2.2}
         />
 
@@ -86,29 +85,34 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 12,
   },
+
   info: {
     flex: 1,
     minWidth: 0,
   },
+
   titleRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
+
   title: {
     fontSize: 15,
     lineHeight: 21,
     fontWeight: "700",
     letterSpacing: -0.3,
-    color: COLORS.text,
+    color: theme.text,
   },
+
   subtitle: {
     marginTop: 4,
     fontSize: 11,
     lineHeight: 16,
     fontWeight: "500",
-    color: COLORS.secondary,
+    color: theme.textMuted,
   },
+
   badge: {
     minWidth: 23,
     height: 23,
@@ -116,16 +120,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 7,
-    backgroundColor: COLORS.dark,
+    backgroundColor: theme.primary,
   },
+
   badgeText: {
     fontSize: 10,
     fontWeight: "700",
-    color: COLORS.white,
+    color: theme.bg,
   },
+
   badgeEmpty: {
-    backgroundColor: COLORS.stone,
+    backgroundColor: theme.elevated,
   },
+
+  badgeTextEmpty: {
+    color: theme.textMuted,
+  },
+
   syncButton: {
     minHeight: 39,
     paddingHorizontal: 14,
@@ -134,18 +145,21 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 7,
     borderRadius: 10,
-    backgroundColor: COLORS.dark,
+    backgroundColor: theme.primary,
   },
+
   syncButtonPressed: {
-    backgroundColor: "#44403C",
+    backgroundColor: theme.primaryDark,
   },
+
   syncButtonDisabled: {
-    backgroundColor: "#A8A29E",
+    backgroundColor: theme.elevated,
     opacity: 0.65,
   },
+
   syncButtonText: {
     fontSize: 11,
     fontWeight: "700",
-    color: COLORS.white,
+    color: theme.text,
   },
 });

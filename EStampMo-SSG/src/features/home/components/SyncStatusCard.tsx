@@ -7,7 +7,7 @@ import {
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { EaseView } from "react-native-ease";
 import { router } from "expo-router";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 
 interface SyncStatusCardProps {
   unsyncedRecords?: number;

@@ -187,6 +187,8 @@ function RootNavigator() {
         animationDuration: 550,
       }}
     >
+      {/*
+      
       <Stack.Protected guard={!isAuthenticated}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
@@ -194,6 +196,11 @@ function RootNavigator() {
       <Stack.Protected guard={isAuthenticated}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
+      */}
+
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(app)" />
+
     </Stack>
   );
 }

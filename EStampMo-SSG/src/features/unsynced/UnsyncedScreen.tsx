@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -10,7 +9,7 @@ import {
 import { Inbox } from "lucide-react-native";
 
 import { FullScreenWrapper } from "@/components/shared/FullScreenWrapper";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import { getPendingRecords } from "@/local_db/repositories/stampingRepository";
 import { getAllStudents } from "@/local_db/repositories/studentsRepository";
 import { syncStampingRecords } from "@/services/syncService";
@@ -28,17 +27,6 @@ import type {
 
 type SyncType = UnsyncedRecord["type"];
 type GroupedCount = Record<SyncType, number>;
-
-const COLORS = {
-  text: "#1C1917",
-  secondary: "#78716C",
-  muted: "#A8A29E",
-  background: "#FAFAF9",
-  surface: "#FFFFFF",
-  border: "#E7E5E4",
-  stone: "#F5F5F4",
-  dark: "#292524",
-};
 
 const STAMP_CONFIG: {
   column: StampColumn;
@@ -214,7 +202,6 @@ export default function UnsyncedScreen() {
       contentStyle={styles.wrapperContent}
     >
       <View style={styles.content}>
-        {/* Summary and Sync Action */}
         <View style={styles.topSection}>
           <SyncStats
             flag={groupedCount.flag_ceremony}
@@ -228,14 +215,10 @@ export default function UnsyncedScreen() {
           />
         </View>
 
-        {/* Pending Records */}
         <View style={styles.recordsSection}>
           {loading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator
-                size="small"
-                color={COLORS.dark}
-              />
+              <ActivityIndicator size="small" color={theme.primary} />
               <Text style={styles.loadingText}>
                 Loading pending records...
               </Text>
@@ -261,14 +244,12 @@ export default function UnsyncedScreen() {
               <View style={styles.emptyIcon}>
                 <Inbox
                   size={25}
-                  color={COLORS.secondary}
+                  color={theme.primary}
                   strokeWidth={1.7}
                 />
               </View>
 
-              <Text style={styles.emptyTitle}>
-                All caught up
-              </Text>
+              <Text style={styles.emptyTitle}>All caught up</Text>
 
               <Text style={styles.emptyDescription}>
                 There are no pending stamping actions waiting to sync.
@@ -286,6 +267,7 @@ const styles = StyleSheet.create({
   wrapperContent: {
     flex: 1,
     minHeight: 0,
+    backgroundColor: theme.bg,
   },
 
   content: {
@@ -293,7 +275,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     paddingHorizontal: 20,
     paddingTop: 16,
-    backgroundColor: COLORS.background,
+    backgroundColor: theme.bg,
   },
 
   topSection: {
@@ -325,7 +307,7 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 12,
     fontWeight: "500",
-    color: COLORS.secondary,
+    color: theme.textMuted,
   },
 
   emptyContainer: {
@@ -335,9 +317,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 24,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: theme.border,
     borderRadius: 16,
-    backgroundColor: COLORS.surface,
+    backgroundColor: theme.surface,
   },
 
   emptyIcon: {
@@ -346,14 +328,14 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: COLORS.stone,
+    backgroundColor: theme.accentLight,
     marginBottom: 16,
   },
 
   emptyTitle: {
     fontSize: 16,
     fontWeight: "700",
-    color: COLORS.text,
+    color: theme.text,
     letterSpacing: -0.3,
   },
 
@@ -361,7 +343,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 19,
     fontWeight: "400",
-    color: COLORS.secondary,
+    color: theme.textMuted,
     textAlign: "center",
     marginTop: 7,
     maxWidth: 270,

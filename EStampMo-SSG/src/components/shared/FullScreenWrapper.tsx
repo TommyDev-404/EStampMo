@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EaseView } from "react-native-ease";
 import { ArrowLeft } from "lucide-react-native";
 import { router } from "expo-router";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 
 interface FullScreenWrapperProps {
   title: string;
@@ -88,7 +88,7 @@ export function FullScreenWrapper({
         },
       ]}
     >
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="light-content" />
 
       {headerContent ? (
         <View style={styles.customHeader}>

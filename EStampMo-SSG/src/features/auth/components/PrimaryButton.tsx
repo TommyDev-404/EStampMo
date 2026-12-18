@@ -5,7 +5,7 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import { theme } from '@/features/utils/theme';
+import { theme } from '@/utils/theme';
 
 interface PrimaryButtonProps {
   title: string;

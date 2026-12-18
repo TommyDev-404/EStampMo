@@ -12,7 +12,7 @@ import {
    ShieldCheck,
  } from "lucide-react-native";
  import { FullScreenWrapper } from "@/components/shared/FullScreenWrapper";
- import { theme } from "@/features/utils/theme";
+ import { theme } from "@/utils/theme";
  
  const faqs = [
    {

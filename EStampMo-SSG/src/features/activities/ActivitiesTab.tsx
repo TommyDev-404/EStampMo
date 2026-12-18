@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import TabWrapper from "@/components/shared/TabWrapper";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import ActivityCard from "./components/ActivityCard";
 import { Activity } from "./types/ActivityType";
 

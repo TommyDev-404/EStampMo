@@ -1,5 +1,7 @@
-import { ChevronDown } from "lucide-react-native";
+import { ChevronDown, ScanLine } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { theme } from "@/utils/theme";
 
 type Props = {
   label: string;
@@ -25,14 +27,22 @@ export default function StampingModeSelector({
         ]}
       >
         <View style={styles.iconContainer}>
-          <Text style={styles.iconText}>S</Text>
+          <ScanLine
+            size={15}
+            color={theme.primary}
+            strokeWidth={2}
+          />
         </View>
 
         <Text numberOfLines={1} style={styles.value}>
           {label}
         </Text>
 
-        <ChevronDown size={16} color="#A1A1AA" strokeWidth={2} />
+        <ChevronDown
+          size={16}
+          color={theme.textMuted}
+          strokeWidth={2}
+        />
       </Pressable>
     </View>
   );
@@ -42,43 +52,44 @@ const styles = StyleSheet.create({
   container: {
     marginBottom: 7,
   },
+
   label: {
-    color: "#A1A1AA",
+    color: theme.textMuted,
     fontSize: 9,
     fontWeight: "700",
     letterSpacing: 1,
-    marginBottom: 5,
+    marginBottom: 6,
   },
+
   selector: {
-    minHeight: 42,
+    minHeight: 44,
     flexDirection: "row",
     alignItems: "center",
-    gap: 9,
-    paddingHorizontal: 10,
+    gap: 10,
+    paddingHorizontal: 11,
     borderWidth: 1,
-    borderColor: "#303036",
+    borderColor: theme.border,
     borderRadius: 10,
-    backgroundColor: "#18181B",
+    backgroundColor: theme.surface,
   },
+
   pressed: {
-    backgroundColor: "#27272A",
+    backgroundColor: theme.elevated,
+    borderColor: theme.borderAccent,
   },
+
   iconContainer: {
-    width: 26,
-    height: 26,
+    width: 28,
+    height: 28,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 7,
-    backgroundColor: "#2E1065",
+    borderRadius: 8,
+    backgroundColor: theme.accentLight,
   },
-  iconText: {
-    color: "#C4B5FD",
-    fontSize: 12,
-    fontWeight: "800",
-  },
+
   value: {
     flex: 1,
-    color: "#F4F4F5",
+    color: theme.text,
     fontSize: 12,
     fontWeight: "600",
   },

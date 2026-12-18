@@ -1,3 +1,4 @@
+
 import {
   Pressable,
   ScrollView,
@@ -5,6 +6,7 @@ import {
   Text,
 } from "react-native";
 import type { NotificationType } from "../mockData";
+import { theme } from "@/utils/theme";
 
 type NotificationFilterProps = {
   filters: NotificationType[];
@@ -72,6 +74,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     gap: 8,
     alignItems: "center",
+    backgroundColor: theme.bg,
   },
   filter: {
     minHeight: 36,
@@ -79,19 +82,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 10,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: theme.elevated,
     borderWidth: 1,
-    borderColor: "#E7E5E4",
+    borderColor: theme.border,
   },
   filterActive: {
-    backgroundColor: "#1C1917",
-    borderColor: "#1C1917",
+    backgroundColor: theme.primary,
+    borderColor: theme.primary,
   },
   filterPressed: {
     opacity: 0.75,
   },
   text: {
-    color: "#57534E",
+    color: theme.textMuted,
     fontSize: 11,
     fontWeight: "600",
     fontFamily: "Plus Jakarta Sans",

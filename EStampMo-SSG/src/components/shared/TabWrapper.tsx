@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { EaseView } from "react-native-ease";
 
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 
 interface TabWrapperProps {
   children: ReactNode;

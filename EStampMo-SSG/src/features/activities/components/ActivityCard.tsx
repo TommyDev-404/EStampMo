@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ChevronDown, Clock3, MapPin } from "lucide-react-native";
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import { Activity } from "../types/ActivityType";
 
 interface ActivityCardProps {

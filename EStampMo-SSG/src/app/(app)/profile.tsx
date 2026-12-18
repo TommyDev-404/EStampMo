@@ -1,7 +1,7 @@
-import ProfileTab from "@/features/profile/ProfileTab";
+import { MyProfileScreen } from "@/features/profile/screens/MyProfileScreen";
 
 export default function ProfileRoute() {
   return (
-    <ProfileTab/>
+    <MyProfileScreen />
   );
 }

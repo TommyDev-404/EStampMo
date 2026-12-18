@@ -19,7 +19,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Check, X } from "lucide-react-native";
 
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import { useGetDepartments } from "@/hooks/useGetDepartments";
 
 export type Department = {

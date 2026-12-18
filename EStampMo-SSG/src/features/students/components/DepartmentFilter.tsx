@@ -1,4 +1,4 @@
-import { theme } from "@/features/utils/theme";
+import { theme } from "@/utils/theme";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
 type DepartmentFilterProps = {
